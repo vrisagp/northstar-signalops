@@ -1,0 +1,29 @@
+
+name: Northstar Docker CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v6
+
+      - name: Build Northstar Docker image
+        run: docker build -t northstar-web:ci ./app
+
+      - name: Test Northstar website
+        run: |
+          docker run -d --name northstar-ci -p 127.0.0.1:8080:80 northstar-web:ci
+          curl --retry 10 --retry-connrefused --retry-delay 1 --fail --silent --show-error http://127.0.0.1:8080 | grep -q "Northstar Cloud Services"
+          docker rm -f northstar-ci
+
