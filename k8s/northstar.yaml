@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: northstar-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: northstar-web
+  template:
+    metadata:
+      labels:
+        app: northstar-web
+    spec:
+      containers:
+        - name: northstar-web
+          image: ghcr.io/vrisagp/northstar-web:sha-e54655d3031f8da95d038c050e23a29dabac13af
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: northstar-web-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: northstar-web
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP
