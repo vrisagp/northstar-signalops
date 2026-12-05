@@ -1,0 +1,12 @@
+
+AzureActivity
+| where TimeGenerated > ago(7d)
+| project
+    TimeGenerated,
+    OperationNameValue,
+    ActivityStatusValue,
+    ResourceGroup,
+    Caller
+| order by TimeGenerated desc
+| take 20
+
